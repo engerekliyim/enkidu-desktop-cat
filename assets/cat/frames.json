@@ -1,0 +1,16 @@
+{
+  "frameWidth": 194,
+  "frameHeight": 175,
+  "groundY": 160,
+  "animations": {
+    "idle": 7,
+    "walk": 8,
+    "loaf": 6,
+    "sleep": 8,
+    "yawn": 7,
+    "sit_to_loaf": 7,
+    "loaf_to_sleep": 8,
+    "wake_up": 8,
+    "wake_settle": 8
+  }
+}

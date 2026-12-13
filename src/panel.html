@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Enkidu</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main class="panel">
+    <img class="portrait" src="../assets/ui/portrait.png" alt="" draggable="false">
+    <!-- Ana sayfa -->
+    <div class="buttons" data-view="main">
+      <button data-action="pause"><span class="value" data-field="pause">Duraklat</span></button>
+      <button data-action="ball"><span class="value" data-field="ball">Top at</span></button>
+      <button data-action="scale"><span class="caption">Boyut</span><span class="value" data-field="scale">Orta</span></button>
+      <button data-view-open="reminder"><span class="value">Hatırlatıcı</span></button>
+      <button data-view-open="actions"><span class="value">Eylemler</span></button>
+      <button data-action="quit"><span class="value">Çıkış</span></button>
+    </div>
+    <!-- Eylemler sayfası -->
+    <div class="buttons" data-view="actions" hidden>
+      <button data-action="do:idle"><span class="value">Otur</span></button>
+      <button data-action="do:walk"><span class="value">Yürü</span></button>
+      <button data-action="do:yawn"><span class="value">Esne</span></button>
+      <button data-action="do:loaf"><span class="value">Uzan</span></button>
+      <button data-action="do:sleep"><span class="value" data-field="sleep">Uyu</span></button>
+      <button data-view-open="main"><span class="value">&#9664; Geri</span></button>
+    </div>
+    <!-- Hatırlatıcı sayfası -->
+    <form class="reminder" data-view="reminder" hidden>
+      <input id="r-title" type="text" maxlength="60" placeholder="Ne hatırlatayım?" aria-label="Başlık" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <div class="time">
+          <input id="r-hour" type="text" inputmode="numeric" maxlength="2" aria-label="Saat" autocomplete="off">
+          <span>:</span>
+          <input id="r-minute" type="text" inputmode="numeric" maxlength="2" aria-label="Dakika" autocomplete="off">
+        </div>
+        <button type="submit"><span class="value">Kur</span></button>
+      </div>
+      <div class="list" id="r-list"></div>
+      <div class="row end">
+        <button type="button" data-view-open="main"><span class="value">&#9664; Geri</span></button>
+      </div>
+    </form>
+  </main>
+  <script src="panel.js"></script>
+</body>
+</html>

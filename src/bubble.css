@@ -1,0 +1,77 @@
+/* Hatırlatıcı balonu. Pencere, balonun ölçüsüne göre ayarlanır (bubble.js -> main.js). */
+@font-face {
+  font-family: 'Pixellari';
+  src: url('../assets/fonts/Pixellari.ttf') format('truetype');
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  cursor: default;
+  -webkit-font-smoothing: none;
+}
+
+#wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  padding: 4px 4px 16px; /* köşeli çerçeve + alttaki kuyruk */
+}
+
+.bubble {
+  box-sizing: border-box;
+  min-width: 132px;
+  max-width: 260px;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  /* Köşeleri çentikli piksel çerçeve */
+  box-shadow: 0 -4px 0 #0b1f12, 0 4px 0 #0b1f12, -4px 0 0 #0b1f12, 4px 0 0 #0b1f12;
+  font-family: 'Pixellari', monospace;
+  font-size: 16px;
+  line-height: 18px;
+  color: #0b1f12;
+  text-align: center;
+}
+
+#time {
+  color: #00662a;
+}
+
+#title {
+  max-width: 232px;
+  overflow-wrap: anywhere;
+}
+
+#ok {
+  all: unset;
+  box-sizing: border-box;
+  width: 104px;
+  height: 30px;
+  margin-top: 4px;
+  padding-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('../assets/ui/button.png') no-repeat 0 0 / 104px 30px;
+  image-rendering: pixelated;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#ok:hover { filter: brightness(1.25); }
+#ok:active { filter: brightness(0.85); transform: translateY(1px); }
+
+#tail {
+  position: absolute;
+  bottom: 0;
+  left: var(--tail, 50%);
+  margin-left: -10px;
+}

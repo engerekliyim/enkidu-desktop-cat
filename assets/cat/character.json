@@ -1,0 +1,21 @@
+{
+  "name": "Cat",
+  "frameWidth": 194,
+  "frameHeight": 175,
+  "groundY": 160,
+  "anchorX": 127,
+  "baseFacing": "right",
+  "walkSpeed": 55,
+  "animations": {
+    "idle":          { "head": [158, 14], "box": [67, 14, 183, 160], "frames": 7, "loop": true,  "frameMs": 220 },
+    "walk":          { "head": [156, 49], "box": [46, 15, 180, 161], "frames": 8, "loop": true,  "frameMs": 110 },
+    "loaf":          { "head": [151, 60], "box": [1, 60, 190, 170], "frames": 6, "loop": true,  "frameMs": 260 },
+    "sleep":         { "head": [143, 87], "box": [54, 87, 185, 162], "frames": 8, "loop": true,  "frameMs": 320 },
+    "yawn":          { "head": [158, 9], "box": [62, 9, 188, 160], "frames": 7, "loop": false, "frameMs": [180, 160, 200, 260, 320, 200, 180] },
+    "sit_to_loaf":   { "head": [150, 85], "box": [13, 13, 185, 174], "frames": 7, "loop": false, "frameMs": 140 },
+    "loaf_to_sleep": { "head": [138, 91], "box": [32, 80, 183, 165], "frames": 8, "loop": false, "frameMs": 180 },
+    "wake_up":       { "head": [158, 30], "box": [44, 30, 188, 163], "frames": 8, "loop": false, "frameMs": [180, 160, 150, 150, 150, 160, 260, 320] },
+    "wake_settle":   { "head": [158, 17], "box": [69, 16, 185, 160], "frames": 8, "loop": false, "frameMs": [260, 220, 200, 160, 160, 160, 160, 160] }
+  },
+  "_comment": "walkSpeed: kaynak piksel/saniye (ölçekle çarpılır). frameMs: tek sayı veya kare başına dizi. groundY: karede patilerin bastığı satır; altındaki kısım (ör. sarkan kuyruk) zeminin altına taşar. head: başın üst noktası [x, y], hatırlatıcı balonu buraya bağlanır. box: kedinin kapladığı alan [sol, üst, sağ, alt], fare algılaması bunu kullanır."
+}
