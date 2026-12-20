@@ -3,6 +3,7 @@
 # - main dalına her gönderimde (push) ya da Actions sekmesindeki "Run workflow" düğmesiyle çalışır.
 #   Çıkan dosyalar, çalışmanın sayfasındaki "Artifacts" bölümünden indirilir.
 # - v ile başlayan bir etiket (ör. v0.2.0) gönderilirse dosyalar ayrıca bir GitHub Release'e eklenir.
+#   Sürüm ancak Mac ve Windows derlemelerinin ikisi de bitince yayımlanır; biri eksikse hiç yayımlanmaz.
 name: Derle
 
 on:
@@ -12,7 +13,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -50,8 +51,23 @@ jobs:
           path: ${{ matrix.files }}
           if-no-files-found: error
 
-      - name: Release'e ekle (yalnızca v* etiketlerinde)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+  release:
+    name: Release'e ekle (yalnızca v* etiketlerinde)
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          files: ${{ matrix.files }}
+          pattern: Enkidu-*
+          path: files
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            files/*.dmg
+            files/*.exe
+          fail_on_unmatched_files: true

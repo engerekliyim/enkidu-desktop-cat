@@ -1,7 +1,7 @@
 {
   "name": "enkidu",
   "productName": "Enkidu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Enkidu: masaüstünde ekranın altında gezen pixel art kedi",
   "main": "src/main.js",
   "private": true,

@@ -40,9 +40,9 @@ Ayarlar kullanıcı klasöründeki `settings.json` dosyasına kaydedilir.
 1. Projeyi bir GitHub deposuna gönder (`main` dalı).
 2. Depoda **Actions** sekmesine gir. **Derle** iş akışı kendiliğinden başlar. Elle başlatmak için **Derle → Run workflow**.
 3. İş bitince (yaklaşık 5–10 dakika) çalışmanın sayfasının altındaki **Artifacts** bölümünden indir:
-   - `Enkidu-mac`: `Enkidu-0.1.0-mac.dmg` (Apple Silicon ve Intel Mac'lerde çalışır)
+   - `Enkidu-mac`: `Enkidu-0.1.1-mac.dmg` (Apple Silicon ve Intel Mac'lerde çalışır)
    - `Enkidu-windows`: kurulum dosyası ve taşınabilir `.exe`
-4. Kalıcı bir indirme sayfası için `v0.1.0` gibi bir etiket gönder. Dosyalar o sürümün **Releases** sayfasına da eklenir.
+4. Kalıcı bir indirme sayfası için `package.json` içindeki sürümü yükselt ve `v0.1.1` gibi aynı numaralı bir etiket gönder. Mac ve Windows derlemelerinin ikisi de bitince dosyalar **Releases** sayfasına eklenir. Mac işi "not acquired" hatasıyla iptal olursa çalışmanın sayfasında **Re-run jobs → Re-run failed jobs** de.
 
 ### Kendi bilgisayarında
 
